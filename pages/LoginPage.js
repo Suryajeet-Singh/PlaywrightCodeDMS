@@ -1,97 +1,69 @@
 // pages/LoginPage.js
 
-import BasePage from './BasePage.js';
+import BasePage from "./BasePage.js";
 
 export default class LoginPage extends BasePage {
+  /**
+   * @param {import('@playwright/test').Page} page
+   */
+  constructor(page) {
+    super(page);
 
-    /**
-     * @param {import('@playwright/test').Page} page
-     */
-    constructor(page) {
-        super(page);
+    this.usernameInput = page.locator('(//input[@type="text"])[2]');
+    this.passwordInput = page.locator('input[type="password"]');
+    this.loginButton = page.locator("#submitForm");
+    this.errorMessage = page
+      .locator('[role="alert"], .alert-danger, .error, .invalid-feedback')
+      .first();
+    this.logoutButton = page.locator("#header_logout_security");
+    this.authenticatedIndicator = page.locator(
+      "#send_invite_page_level_paradigm_label",
+    );
+  }
 
-        // -------------------------
-        // Locators
-        // -------------------------
+  /**
+   * Submit the login form using a data-driven user record.
+   *
+   * @param {{userName: string, password: string}} user
+   */
+  async login(user) {
+    await this.usernameInput.fill(user.userName);
+    await this.passwordInput.fill(user.password);
+    await this.loginButton.click();
+  }
 
-        this.usernameInput = page.locator('(//input[@type="text"])[2]');
+  /**
+   * End the current authenticated session.
+   */
+  async logout() {
+    await this.logoutButton.click();
+  }
 
-        this.passwordInput = page.locator('//input[@type="password"]');
+  /**
+   * Reload the application to verify that the current session is retained.
+   */
+  async refreshSession() {
+    await this.refresh();
+  }
 
-        this.loginButton = page.locator('//a[@id="submitForm"]');
+  /**
+   * @returns {Promise<boolean>}
+   */
+  async isLoginErrorVisible() {
+    return this.errorMessage.isVisible();
+  }
 
-    }
+  /**
+   * @returns {Promise<boolean>}
+   */
+  async isAuthenticated() {
+    return this.authenticatedIndicator.isVisible();
+  }
 
-    /**
-     * Login using valid credentials.
-     *
-     * @param {string} username
-     * @param {string} password
-     */
-    async login(username, password) {
-
-        await this.usernameInput.fill(username);
-
-        await this.passwordInput.fill(password);
-
-        await this.loginButton.click();
-    }
-
-    /**
-     * Logout from application.
-     */
-    async logout() {
-
-        await this.logoutButton.click();
-    }
-
-    /**
-     * Login using invalid credentials.
-     *
-     * @param {string} username
-     * @param {string} password
-     */
-    async invalidLogin(username, password) {
-
-        await this.login(username, password);
-    }
-
-    /**
-     * Login using blank credentials.
-     */
-    async blankLogin() {
-
-        await this.login('', '');
-    }
-
-    /**
-     * Returns true if login is successful.
-     *
-     * @returns {Promise<boolean>}
-     */
-    async verifyLogin() {
-
-        return await this.loginSuccessMessage.isVisible();
-    }
-
-    /**
-     * Returns true if logout is successful.
-     *
-     * @returns {Promise<boolean>}
-     */
-    async verifyLogout() {
-
-        return await this.loginButton.isVisible();
-    }
-
-    /**
-     * Returns login error message.
-     *
-     * @returns {Promise<string>}
-     */
-    async getLoginErrorMessage() {
-
-        return await this.loginErrorMessage.textContent();
-    }
-
+  /**
+   * @returns {Promise<string>}
+   */
+  async getLoginErrorMessage() {
+    return (await this.errorMessage.textContent())?.trim() || "";
+  }
 }

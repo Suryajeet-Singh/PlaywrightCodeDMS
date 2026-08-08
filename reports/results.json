@@ -1,0 +1,610 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/23.9.0/bin/node",
+      "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/node_modules/.bin/playwright",
+      "test",
+      "tests/DMClientWorkflow.spec.js",
+      "--project=Chromium",
+      "--workers=1"
+    ],
+    "configFile": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/playwright.config.js",
+    "rootDir": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Chromium",
+        "name": "Chromium",
+        "testDir": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Firefox",
+        "name": "Firefox",
+        "testDir": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "WebKit",
+        "name": "WebKit",
+        "testDir": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "reports/html-report",
+          "open": "never"
+        }
+      ],
+      [
+        "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/node_modules/allure-playwright/dist/cjs/index.js",
+        {
+          "resultsDir": "allure-results",
+          "detail": true,
+          "environmentInfo": {
+            "Test Environment": "qa",
+            "Browser": "chromium",
+            "Base URL": "https://preprod.rscube.com:16004",
+            "Headless": "false",
+            "Node.js": "v23.9.0",
+            "Operating System": "darwin arm64",
+            "CI": "false"
+          }
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "DMClientWorkflow.spec.js",
+      "file": "DMClientWorkflow.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "DM Client Workflow",
+          "file": "DMClientWorkflow.spec.js",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Fill out and send an insurance form application",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Chromium",
+                  "projectName": "Chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 34065,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"https://preprod.rscube.com:16004/DMPublic/\u001b[7m?aar_requestid=yKZZkyafu6M%3D\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"https://preprod.rscube.com:16004/DMPublic/\u001b[7madminBrokerageDetailsStep1.do\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"https://preprod.rscube.com:16004/DMPublic/\u001b[7m?aar_requestid=yKZZkyafu6M%3D\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"https://preprod.rscube.com:16004/DMPublic/\u001b[7madminBrokerageDetailsStep1.do\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js:80:55",
+                        "location": {
+                          "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js",
+                          "column": 55,
+                          "line": 80
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 78 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 79 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 80 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m homePage\u001b[33m.\u001b[39mgetCurrentUrl())\u001b[33m.\u001b[39mtoBe(applicationUrl)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 81 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 82 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js",
+                            "column": 55,
+                            "line": 80
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"https://preprod.rscube.com:16004/DMPublic/\u001b[7m?aar_requestid=yKZZkyafu6M%3D\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"https://preprod.rscube.com:16004/DMPublic/\u001b[7madminBrokerageDetailsStep1.do\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n\n\u001b[0m \u001b[90m 78 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 79 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 80 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m homePage\u001b[33m.\u001b[39mgetCurrentUrl())\u001b[33m.\u001b[39mtoBe(applicationUrl)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 81 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 82 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m\u001b[0m\n\u001b[2m    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js:80:55\u001b[22m"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "{\"browser\":\"chromium\",\"browserVersion\":\"151.0.7922.34\",\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Playwright worker started.\",\"timestamp\":\"2026-08-08T15:17:44.728Z\"}\n"
+                        },
+                        {
+                          "text": "{\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Test started.\",\"project\":\"Chromium\",\"retry\":0,\"timestamp\":\"2026-08-08T15:17:44.996Z\",\"title\":\"Fill out and send an insurance form application\"}\n"
+                        },
+                        {
+                          "text": "{\"level\":\"info\",\"message\":\"Application navigation completed.\",\"pageCount\":1,\"timestamp\":\"2026-08-08T15:17:48.086Z\",\"title\":\"Fill out and send an insurance form application\",\"url\":\"https://preprod.rscube.com:16004/DMLogin/\"}\n"
+                        },
+                        {
+                          "text": "{\"level\":\"info\",\"message\":\"Logging in for the DM client workflow.\",\"timestamp\":\"2026-08-08T15:17:48.090Z\"}\n"
+                        },
+                        {
+                          "text": "{\"agencyName\":\"Agency-1786202276437-99o2cg\",\"level\":\"info\",\"message\":\"DM invitation email sent successfully.\",\"timestamp\":\"2026-08-08T15:18:05.521Z\"}\n"
+                        },
+                        {
+                          "text": "{\"expectedStatus\":\"passed\",\"level\":\"error\",\"message\":\"Test finished.\",\"project\":\"Chromium\",\"status\":\"failed\",\"timestamp\":\"2026-08-08T15:18:18.314Z\",\"title\":\"Fill out and send an insurance form application\"}\n"
+                        },
+                        {
+                          "text": "{\"browser\":\"chromium\",\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Playwright worker finished.\",\"timestamp\":\"2026-08-08T15:18:18.806Z\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Log in to the application",
+                          "duration": 6573
+                        },
+                        {
+                          "title": "Complete the invitation form",
+                          "duration": 2957
+                        },
+                        {
+                          "title": "Advance through clearance and email preview",
+                          "duration": 5028
+                        },
+                        {
+                          "title": "Send the invitation and open the application",
+                          "duration": 5309
+                        }
+                      ],
+                      "startTime": "2026-08-08T15:17:44.373Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6Im93bmVyIiwidmFsdWUiOiJRQSBBdXRvbWF0aW9uIn1dfX0="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJlbnZpcm9ubWVudCIsInZhbHVlIjoicWEifV19fQ=="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJicm93c2VyIiwidmFsdWUiOiJDaHJvbWl1bSJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJyZXRyeSIsInZhbHVlIjoiMCJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6ImVwaWMiLCJ2YWx1ZSI6IkRNIENsaWVudCJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6ImZlYXR1cmUiLCJ2YWx1ZSI6Ikluc3VyYW5jZSBGb3JtIEFwcGxpY2F0aW9uIn1dfX0="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6InN0b3J5IiwidmFsdWUiOiJTZW5kIGFuIGFnZW5jeSBpbnZpdGF0aW9uIn1dfX0="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6InNldmVyaXR5IiwidmFsdWUiOiJjcml0aWNhbCJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6InRhZyIsInZhbHVlIjoiZG0tY2xpZW50In0seyJuYW1lIjoidGFnIiwidmFsdWUiOiJvbmJvYXJkaW5nIn0seyJuYW1lIjoidGFnIiwidmFsdWUiOiJpbnN1cmFuY2UifV19fQ=="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJnZW5lcmF0ZWQgYWdlbmN5IG5hbWUiLCJ2YWx1ZSI6IkFnZW5jeS0xNzg2MjAyMjc2NDM3LTk5bzJjZyJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJyZWdpc3RyYXRpb24gdHlwZSIsInZhbHVlIjoiUHJpbWFyeSBBZ2VuY3kifV19fQ=="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJsaW5lIG9mIGJ1c2luZXNzIiwidmFsdWUiOiJDb21tZXJjaWFsIEluc3VyYW5jZSJ9XX19"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "Test execution details",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0aXRsZSI6ICJGaWxsIG91dCBhbmQgc2VuZCBhbiBpbnN1cmFuY2UgZm9ybSBhcHBsaWNhdGlvbiIsCiAgInN0YXR1cyI6ICJmYWlsZWQiLAogICJleHBlY3RlZFN0YXR1cyI6ICJwYXNzZWQiLAogICJwcm9qZWN0IjogIkNocm9taXVtIiwKICAicmV0cnkiOiAwLAogICJ1cmwiOiAiaHR0cHM6Ly9wcmVwcm9kLnJzY3ViZS5jb206MTYwMDQvRE1QdWJsaWMvYWRtaW5Ccm9rZXJhZ2VEZXRhaWxzU3RlcDEuZG8iLAogICJlcnJvcnMiOiBbCiAgICB7CiAgICAgICJtZXNzYWdlIjogIkVycm9yOiBcdTAwMWJbMm1leHBlY3QoXHUwMDFiWzIybVx1MDAxYlszMW1yZWNlaXZlZFx1MDAxYlszOW1cdTAwMWJbMm0pLlx1MDAxYlsyMm10b0JlXHUwMDFiWzJtKFx1MDAxYlsyMm1cdTAwMWJbMzJtZXhwZWN0ZWRcdTAwMWJbMzltXHUwMDFiWzJtKSAvLyBPYmplY3QuaXMgZXF1YWxpdHlcdTAwMWJbMjJtXG5cbkV4cGVjdGVkOiBcdTAwMWJbMzJtXCJodHRwczovL3ByZXByb2QucnNjdWJlLmNvbToxNjAwNC9ETVB1YmxpYy9cdTAwMWJbN20/YWFyX3JlcXVlc3RpZD15S1paa3lhZnU2TSUzRFx1MDAxYlsyN21cIlx1MDAxYlszOW1cblJlY2VpdmVkOiBcdTAwMWJbMzFtXCJodHRwczovL3ByZXByb2QucnNjdWJlLmNvbToxNjAwNC9ETVB1YmxpYy9cdTAwMWJbN21hZG1pbkJyb2tlcmFnZURldGFpbHNTdGVwMS5kb1x1MDAxYlsyN21cIlx1MDAxYlszOW1cblxuQ2FsbCBMb2c6XG4tIFRpbWVvdXQgMTAwMDBtcyBleGNlZWRlZCB3aGlsZSB3YWl0aW5nIG9uIHRoZSBwcmVkaWNhdGUiLAogICAgICAic3RhY2siOiAiRXJyb3I6IFx1MDAxYlsybWV4cGVjdChcdTAwMWJbMjJtXHUwMDFiWzMxbXJlY2VpdmVkXHUwMDFiWzM5bVx1MDAxYlsybSkuXHUwMDFiWzIybXRvQmVcdTAwMWJbMm0oXHUwMDFiWzIybVx1MDAxYlszMm1leHBlY3RlZFx1MDAxYlszOW1cdTAwMWJbMm0pIC8vIE9iamVjdC5pcyBlcXVhbGl0eVx1MDAxYlsyMm1cblxuRXhwZWN0ZWQ6IFx1MDAxYlszMm1cImh0dHBzOi8vcHJlcHJvZC5yc2N1YmUuY29tOjE2MDA0L0RNUHVibGljL1x1MDAxYls3bT9hYXJfcmVxdWVzdGlkPXlLWlpreWFmdTZNJTNEXHUwMDFiWzI3bVwiXHUwMDFiWzM5bVxuUmVjZWl2ZWQ6IFx1MDAxYlszMW1cImh0dHBzOi8vcHJlcHJvZC5yc2N1YmUuY29tOjE2MDA0L0RNUHVibGljL1x1MDAxYls3bWFkbWluQnJva2VyYWdlRGV0YWlsc1N0ZXAxLmRvXHUwMDFiWzI3bVwiXHUwMDFiWzM5bVxuXG5DYWxsIExvZzpcbi0gVGltZW91dCAxMDAwMG1zIGV4Y2VlZGVkIHdoaWxlIHdhaXRpbmcgb24gdGhlIHByZWRpY2F0ZVxuICAgIGF0IC9Vc2Vycy9zdXJ5YWplZXRzaW5naC9EZXNrdG9wL1BsYXl3cmlnaHRBdXRvbWF0aW9uRnJhbWV3b3JrL3Rlc3RzL0RNQ2xpZW50V29ya2Zsb3cuc3BlYy5qczo4MDo1NSIKICAgIH0KICBdCn0="
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium/error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js",
+                        "column": 55,
+                        "line": 80
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2679,
+                      "error": {
+                        "message": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"https://preprod.rscube.com:16004/DMLogin\", waiting until \"domcontentloaded\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"https://preprod.rscube.com:16004/DMLogin\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/fixtures/BaseTest.js:267:16",
+                        "location": {
+                          "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/fixtures/BaseTest.js",
+                          "column": 16,
+                          "line": 267
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../fixtures/BaseTest.js:267\n\n\u001b[0m \u001b[90m 265 |\u001b[39m \u001b[90m     * Therefore only the application path is required here.\u001b[39m\n \u001b[90m 266 |\u001b[39m \u001b[90m     */\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 267 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(applicationPath\u001b[33m,\u001b[39m{ waitUntil\u001b[33m:\u001b[39m \u001b[32m\"domcontentloaded\"\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 268 |\u001b[39m\n \u001b[90m 269 |\u001b[39m\n \u001b[90m 270 |\u001b[39m     logger\u001b[33m.\u001b[39minfo(\u001b[32m\"Application navigation completed.\"\u001b[39m\u001b[33m,\u001b[39m {\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/fixtures/BaseTest.js",
+                            "column": 16,
+                            "line": 267
+                          },
+                          "message": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"https://preprod.rscube.com:16004/DMLogin\", waiting until \"domcontentloaded\"\u001b[22m\n\n\n\u001b[90m   at \u001b[39m../fixtures/BaseTest.js:267\n\n\u001b[0m \u001b[90m 265 |\u001b[39m \u001b[90m     * Therefore only the application path is required here.\u001b[39m\n \u001b[90m 266 |\u001b[39m \u001b[90m     */\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 267 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(applicationPath\u001b[33m,\u001b[39m{ waitUntil\u001b[33m:\u001b[39m \u001b[32m\"domcontentloaded\"\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 268 |\u001b[39m\n \u001b[90m 269 |\u001b[39m\n \u001b[90m 270 |\u001b[39m     logger\u001b[33m.\u001b[39minfo(\u001b[32m\"Application navigation completed.\"\u001b[39m\u001b[33m,\u001b[39m {\u001b[0m\n\u001b[2m    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/fixtures/BaseTest.js:267:16\u001b[22m"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "{\"browser\":\"chromium\",\"browserVersion\":\"151.0.7922.34\",\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Playwright worker started.\",\"timestamp\":\"2026-08-08T15:18:20.384Z\"}\n"
+                        },
+                        {
+                          "text": "{\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Test started.\",\"project\":\"Chromium\",\"retry\":1,\"timestamp\":\"2026-08-08T15:18:20.751Z\",\"title\":\"Fill out and send an insurance form application\"}\n"
+                        },
+                        {
+                          "text": "{\"expectedStatus\":\"passed\",\"level\":\"error\",\"message\":\"Test finished.\",\"project\":\"Chromium\",\"status\":\"failed\",\"timestamp\":\"2026-08-08T15:18:23.010Z\",\"title\":\"Fill out and send an insurance form application\"}\n"
+                        },
+                        {
+                          "text": "{\"browser\":\"chromium\",\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Playwright worker finished.\",\"timestamp\":\"2026-08-08T15:18:23.090Z\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-08-08T15:18:19.655Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6Im93bmVyIiwidmFsdWUiOiJRQSBBdXRvbWF0aW9uIn1dfX0="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJlbnZpcm9ubWVudCIsInZhbHVlIjoicWEifV19fQ=="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJicm93c2VyIiwidmFsdWUiOiJDaHJvbWl1bSJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJyZXRyeSIsInZhbHVlIjoiMSJ9XX19"
+                        },
+                        {
+                          "name": "Test execution details",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0aXRsZSI6ICJGaWxsIG91dCBhbmQgc2VuZCBhbiBpbnN1cmFuY2UgZm9ybSBhcHBsaWNhdGlvbiIsCiAgInN0YXR1cyI6ICJmYWlsZWQiLAogICJleHBlY3RlZFN0YXR1cyI6ICJwYXNzZWQiLAogICJwcm9qZWN0IjogIkNocm9taXVtIiwKICAicmV0cnkiOiAxLAogICJlcnJvcnMiOiBbCiAgICB7CiAgICAgICJtZXNzYWdlIjogIkVycm9yOiBwYWdlLmdvdG86IFRhcmdldCBwYWdlLCBjb250ZXh0IG9yIGJyb3dzZXIgaGFzIGJlZW4gY2xvc2VkXG5DYWxsIGxvZzpcblx1MDAxYlsybSAgLSBuYXZpZ2F0aW5nIHRvIFwiaHR0cHM6Ly9wcmVwcm9kLnJzY3ViZS5jb206MTYwMDQvRE1Mb2dpblwiLCB3YWl0aW5nIHVudGlsIFwiZG9tY29udGVudGxvYWRlZFwiXHUwMDFiWzIybVxuIiwKICAgICAgInN0YWNrIjogIkVycm9yOiBwYWdlLmdvdG86IFRhcmdldCBwYWdlLCBjb250ZXh0IG9yIGJyb3dzZXIgaGFzIGJlZW4gY2xvc2VkXG5DYWxsIGxvZzpcblx1MDAxYlsybSAgLSBuYXZpZ2F0aW5nIHRvIFwiaHR0cHM6Ly9wcmVwcm9kLnJzY3ViZS5jb206MTYwMDQvRE1Mb2dpblwiLCB3YWl0aW5nIHVudGlsIFwiZG9tY29udGVudGxvYWRlZFwiXHUwMDFiWzIybVxuXG4gICAgYXQgL1VzZXJzL3N1cnlhamVldHNpbmdoL0Rlc2t0b3AvUGxheXdyaWdodEF1dG9tYXRpb25GcmFtZXdvcmsvZml4dHVyZXMvQmFzZVRlc3QuanM6MjY3OjE2IgogICAgfQogIF0KfQ=="
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium-retry1/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium-retry1/error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium-retry1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/fixtures/BaseTest.js",
+                        "column": 16,
+                        "line": 267
+                      }
+                    },
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "interrupted",
+                      "duration": 18482,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - navigating to \"https://preprod.rscube.com:16004/DMPublic/?aar_requestid=9TVAWlauoMg%3D\", waiting until \"domcontentloaded\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - navigating to \"https://preprod.rscube.com:16004/DMPublic/?aar_requestid=9TVAWlauoMg%3D\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at HomePage.openApplicationForm (/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/pages/HomePage.js:150:21)\n    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js:77:22\n    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js:71:5",
+                        "location": {
+                          "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/pages/HomePage.js",
+                          "column": 21,
+                          "line": 150
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../pages/HomePage.js:150\n\n\u001b[0m \u001b[90m 148 |\u001b[39m\n \u001b[90m 149 |\u001b[39m   \u001b[36masync\u001b[39m openApplicationForm(applicationUrl) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 150 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(applicationUrl\u001b[33m,\u001b[39m { waitUntil\u001b[33m:\u001b[39m \u001b[32m\"domcontentloaded\"\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 151 |\u001b[39m   }\n \u001b[90m 152 |\u001b[39m\n \u001b[90m 153 |\u001b[39m   \u001b[36masync\u001b[39m selectOption(options\u001b[33m,\u001b[39m value\u001b[33m,\u001b[39m fieldName) {\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/pages/HomePage.js",
+                            "column": 21,
+                            "line": 150
+                          },
+                          "message": "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - navigating to \"https://preprod.rscube.com:16004/DMPublic/?aar_requestid=9TVAWlauoMg%3D\", waiting until \"domcontentloaded\"\u001b[22m\n\n\n\u001b[90m   at \u001b[39m../pages/HomePage.js:150\n\n\u001b[0m \u001b[90m 148 |\u001b[39m\n \u001b[90m 149 |\u001b[39m   \u001b[36masync\u001b[39m openApplicationForm(applicationUrl) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 150 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(applicationUrl\u001b[33m,\u001b[39m { waitUntil\u001b[33m:\u001b[39m \u001b[32m\"domcontentloaded\"\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 151 |\u001b[39m   }\n \u001b[90m 152 |\u001b[39m\n \u001b[90m 153 |\u001b[39m   \u001b[36masync\u001b[39m selectOption(options\u001b[33m,\u001b[39m value\u001b[33m,\u001b[39m fieldName) {\u001b[0m\n\u001b[2m    at HomePage.openApplicationForm (/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/pages/HomePage.js:150:21)\u001b[22m\n\u001b[2m    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js:77:22\u001b[22m\n\u001b[2m    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js:71:5\u001b[22m"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "{\"browser\":\"chromium\",\"browserVersion\":\"151.0.7922.34\",\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Playwright worker started.\",\"timestamp\":\"2026-08-08T15:18:23.863Z\"}\n"
+                        },
+                        {
+                          "text": "{\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Test started.\",\"project\":\"Chromium\",\"retry\":2,\"timestamp\":\"2026-08-08T15:18:24.203Z\",\"title\":\"Fill out and send an insurance form application\"}\n"
+                        },
+                        {
+                          "text": "{\"level\":\"info\",\"message\":\"Application navigation completed.\",\"pageCount\":1,\"timestamp\":\"2026-08-08T15:18:25.972Z\",\"title\":\"Fill out and send an insurance form application\",\"url\":\"https://preprod.rscube.com:16004/DMLogin/\"}\n"
+                        },
+                        {
+                          "text": "{\"level\":\"info\",\"message\":\"Logging in for the DM client workflow.\",\"timestamp\":\"2026-08-08T15:18:25.977Z\"}\n"
+                        },
+                        {
+                          "text": "{\"expectedStatus\":\"passed\",\"level\":\"error\",\"message\":\"Test finished.\",\"project\":\"Chromium\",\"status\":\"interrupted\",\"timestamp\":\"2026-08-08T15:18:42.080Z\",\"title\":\"Fill out and send an insurance form application\"}\n"
+                        },
+                        {
+                          "text": "{\"agencyName\":\"Agency-1786202312978-sdq2px\",\"level\":\"info\",\"message\":\"DM invitation email sent successfully.\",\"timestamp\":\"2026-08-08T15:18:42.083Z\"}\n"
+                        },
+                        {
+                          "text": "{\"browser\":\"chromium\",\"environment\":\"qa\",\"level\":\"info\",\"message\":\"Playwright worker finished.\",\"timestamp\":\"2026-08-08T15:18:42.378Z\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 2,
+                      "steps": [
+                        {
+                          "title": "Log in to the application",
+                          "duration": 5435
+                        },
+                        {
+                          "title": "Complete the invitation form",
+                          "duration": 3176
+                        },
+                        {
+                          "title": "Advance through clearance and email preview",
+                          "duration": 4839
+                        },
+                        {
+                          "title": "Send the invitation and open the application",
+                          "duration": 2925,
+                          "error": {
+                            "message": "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - navigating to \"https://preprod.rscube.com:16004/DMPublic/?aar_requestid=9TVAWlauoMg%3D\", waiting until \"domcontentloaded\"\u001b[22m\n",
+                            "stack": "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - navigating to \"https://preprod.rscube.com:16004/DMPublic/?aar_requestid=9TVAWlauoMg%3D\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at HomePage.openApplicationForm (/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/pages/HomePage.js:150:21)\n    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js:77:22\n    at /Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/tests/DMClientWorkflow.spec.js:71:5",
+                            "location": {
+                              "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/pages/HomePage.js",
+                              "column": 21,
+                              "line": 150
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m../pages/HomePage.js:150\n\n\u001b[0m \u001b[90m 148 |\u001b[39m\n \u001b[90m 149 |\u001b[39m   \u001b[36masync\u001b[39m openApplicationForm(applicationUrl) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 150 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(applicationUrl\u001b[33m,\u001b[39m { waitUntil\u001b[33m:\u001b[39m \u001b[32m\"domcontentloaded\"\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 151 |\u001b[39m   }\n \u001b[90m 152 |\u001b[39m\n \u001b[90m 153 |\u001b[39m   \u001b[36masync\u001b[39m selectOption(options\u001b[33m,\u001b[39m value\u001b[33m,\u001b[39m fieldName) {\u001b[0m"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-08-08T15:18:23.521Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6Im93bmVyIiwidmFsdWUiOiJRQSBBdXRvbWF0aW9uIn1dfX0="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJlbnZpcm9ubWVudCIsInZhbHVlIjoicWEifV19fQ=="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJicm93c2VyIiwidmFsdWUiOiJDaHJvbWl1bSJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJyZXRyeSIsInZhbHVlIjoiMiJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6ImVwaWMiLCJ2YWx1ZSI6IkRNIENsaWVudCJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6ImZlYXR1cmUiLCJ2YWx1ZSI6Ikluc3VyYW5jZSBGb3JtIEFwcGxpY2F0aW9uIn1dfX0="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6InN0b3J5IiwidmFsdWUiOiJTZW5kIGFuIGFnZW5jeSBpbnZpdGF0aW9uIn1dfX0="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6InNldmVyaXR5IiwidmFsdWUiOiJjcml0aWNhbCJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7ImxhYmVscyI6W3sibmFtZSI6InRhZyIsInZhbHVlIjoiZG0tY2xpZW50In0seyJuYW1lIjoidGFnIiwidmFsdWUiOiJvbmJvYXJkaW5nIn0seyJuYW1lIjoidGFnIiwidmFsdWUiOiJpbnN1cmFuY2UifV19fQ=="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJnZW5lcmF0ZWQgYWdlbmN5IG5hbWUiLCJ2YWx1ZSI6IkFnZW5jeS0xNzg2MjAyMzEyOTc4LXNkcTJweCJ9XX19"
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJyZWdpc3RyYXRpb24gdHlwZSIsInZhbHVlIjoiUHJpbWFyeSBBZ2VuY3kifV19fQ=="
+                        },
+                        {
+                          "name": "Allure Metadata (metadata)",
+                          "contentType": "application/vnd.allure.message+json",
+                          "body": "eyJ0eXBlIjoibWV0YWRhdGEiLCJkYXRhIjp7InBhcmFtZXRlcnMiOlt7Im5hbWUiOiJsaW5lIG9mIGJ1c2luZXNzIiwidmFsdWUiOiJDb21tZXJjaWFsIEluc3VyYW5jZSJ9XX19"
+                        },
+                        {
+                          "name": "Test execution details",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0aXRsZSI6ICJGaWxsIG91dCBhbmQgc2VuZCBhbiBpbnN1cmFuY2UgZm9ybSBhcHBsaWNhdGlvbiIsCiAgInN0YXR1cyI6ICJpbnRlcnJ1cHRlZCIsCiAgImV4cGVjdGVkU3RhdHVzIjogInBhc3NlZCIsCiAgInByb2plY3QiOiAiQ2hyb21pdW0iLAogICJyZXRyeSI6IDIsCiAgInVybCI6ICJodHRwczovL3ByZXByb2QucnNjdWJlLmNvbToxNjAwNC9ETUNsaWVudC9ob21lQWN0aW9uLmRvO2pzZXNzaW9uaWQ9MDAzRURBRDFDNjFENEZBNTNGODIxRERFRUZBRTBCN0MiLAogICJlcnJvcnMiOiBbXQp9"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium-retry2/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium-retry2/error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium-retry2/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/test-results/DMClientWorkflow-DM-Client-9faa8--insurance-form-application-Chromium-retry2/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/suryajeetsingh/Desktop/PlaywrightAutomationFramework/pages/HomePage.js",
+                        "column": 21,
+                        "line": 150
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "926d2db76caf5f544cb5-5f02b1c40e3eae5d2714",
+              "file": "DMClientWorkflow.spec.js",
+              "line": 14,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-08-08T15:17:44.122Z",
+    "duration": 58627.818,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

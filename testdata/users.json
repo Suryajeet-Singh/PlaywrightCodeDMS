@@ -2,5 +2,17 @@
   "standardUser": {
     "userName": "testma",
     "password": "Secure$1"
+  },
+  "invalidUser": {
+    "userName": "invalid-user",
+    "password": "invalid-password"
+  },
+  "blankUsername": {
+    "userName": "",
+    "password": "Secure$1"
+  },
+  "blankPassword": {
+    "userName": "testma",
+    "password": ""
   }
 }
