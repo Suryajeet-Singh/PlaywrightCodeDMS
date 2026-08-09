@@ -1,130 +1,170 @@
-// playwright.config.js
-
-import { defineConfig, devices } from '@playwright/test';
-import dotenv from 'dotenv';
-
-// Load environment variables.
-// Example:
-// ENV=qa npm test
-dotenv.config({
-  path: `.env.${process.env.ENV || 'dev'}`
-});
+import { defineConfig, devices } from "@playwright/test";
+import config from "./config/config.js";
 
 export default defineConfig({
 
   // --------------------------------------------------
   // Test Directory
   // --------------------------------------------------
-  testDir: './tests',
+
+  testDir: "./tests",
 
   // --------------------------------------------------
   // Run tests in parallel
   // --------------------------------------------------
+
   fullyParallel: true,
 
   // --------------------------------------------------
   // Prevent accidental committed test.only
   // --------------------------------------------------
+
   forbidOnly: !!process.env.CI,
 
   // --------------------------------------------------
   // Retry failed tests
   // --------------------------------------------------
-  retries: process.env.CI ? 2 : 1,
+
+  retries: process.env.CI
+    ? config.retries
+    : config.retries,
 
   // --------------------------------------------------
   // Number of parallel workers
   // --------------------------------------------------
-  workers: process.env.CI ? 4 : undefined,
+
+  workers: config.workers,
 
   // --------------------------------------------------
   // Global Timeout
   // --------------------------------------------------
-  timeout: 60 * 1000,
+
+  timeout: config.timeout,
 
   // --------------------------------------------------
   // Expect Timeout
   // --------------------------------------------------
+
   expect: {
-    timeout: 10000
+    timeout: config.expectTimeout,
   },
 
   // --------------------------------------------------
   // Reports
   // --------------------------------------------------
+
   reporter: [
 
-    ['list'],
+    // Console reporter
+    ["list"],
 
-    ['html', {
-      outputFolder: 'reports/html-report',
-      open: 'never'
-    }],
+    // HTML Report
+    [
+      "html",
+      {
+        outputFolder: "reports/html-report",
+        open: "never",
+      },
+    ],
 
-    ['allure-playwright'],
+    // Allure Report
+    [
+      "allure-playwright",
+      {
+        resultsDir: "allure-results",
 
-    ['json', {
-      outputFile: 'reports/results.json'
-    }]
+        detail: true,
+
+        environmentInfo: {
+          "Test Environment": config.environment,
+          "Browser": config.browser,
+          "Base URL": config.baseUrl || "not configured",
+          "Headless": String(config.headless),
+          "Node.js": process.version,
+          "Operating System": `${process.platform} ${process.arch}`,
+          "CI": String(Boolean(process.env.CI)),
+        },
+      },
+    ],
+
+    // JSON Report
+    [
+      "json",
+      {
+        outputFile: "reports/results.json",
+      },
+    ],
   ],
 
   // --------------------------------------------------
   // Shared Browser Configuration
   // --------------------------------------------------
+
   use: {
 
-    baseURL: process.env.BASE_URL,
+    // Base URL
+    baseURL: config.baseUrl,
 
-    headless: process.env.HEADLESS === 'true',
+    // Headless / Headed
+    headless: config.headless,
 
-    actionTimeout: 10000,
+    // Action timeout
+    actionTimeout: config.actionTimeout,
 
-    navigationTimeout: 30000,
+    // Navigation timeout
+    navigationTimeout: config.navigationTimeout,
 
+    // Ignore SSL certificate errors
     ignoreHTTPSErrors: true,
 
-    screenshot: 'only-on-failure',
+    // Screenshot
+    screenshot: config.screenshot,
 
-    video: 'retain-on-failure',
+    // Video
+    video: config.video,
 
-    trace: 'retain-on-failure',
+    // Trace
+    trace: config.trace,
 
+    // Browser viewport
     viewport: {
       width: 1920,
-      height: 1080
+      height: 1080,
     },
 
+    // Browser launch options
     launchOptions: {
-      slowMo: Number(process.env.SLOW_MO || 0)
-    }
+      slowMo: config.slowMo,
+    },
   },
 
   // --------------------------------------------------
   // Cross Browser Projects
   // --------------------------------------------------
+
   projects: [
-
     {
-      name: 'Chromium',
+      name: "Chromium",
+
       use: {
-        ...devices['Desktop Chrome']
-      }
+        ...devices["Desktop Chrome"],
+      },
     },
 
     {
-      name: 'Firefox',
+      name: "Firefox",
+
       use: {
-        ...devices['Desktop Firefox']
-      }
+        ...devices["Desktop Firefox"],
+      },
     },
 
     {
-      name: 'WebKit',
+      name: "WebKit",
+
       use: {
-        ...devices['Desktop Safari']
-      }
-    }
-
-  ]
-
+        ...devices["Desktop Safari"],
+      },
+    },
+  ],
 });

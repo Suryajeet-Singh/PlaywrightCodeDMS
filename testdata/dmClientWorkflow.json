@@ -1,0 +1,14 @@
+{
+  "invitation": {
+    "registrationType": "Primary Agency",
+    "agencyName": "Random",
+    "email": "test.automation.2604@gmail.com",
+    "lineOfBusiness": "Commercial Insurance",
+    "commissionType": "Regular Commissions",
+    "rolloverPotential": "Yes",
+    "memberOfAgencyNetwork": "No",
+    "agencyType": "5327",
+    "comments": "abce",
+    "attachmentPath": "uploads/dummy.pdf"
+  }
+}
